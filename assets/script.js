@@ -42,3 +42,11 @@ if (themeButton) {
 document.querySelectorAll(".year").forEach((element) => {
     element.textContent = new Date().getFullYear();
 });
+
+const printResumeButton = document.querySelector("#print-resume");
+
+if (printResumeButton) {
+    printResumeButton.addEventListener("click", () => {
+        window.print();
+    });
+}

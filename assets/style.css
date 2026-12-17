@@ -413,6 +413,15 @@ h3 {
     font-weight: 700;
 }
 
+.resume-actions {
+    margin-top: 22px;
+}
+
+.print-button {
+    border: 0;
+    cursor: pointer;
+}
+
 .resume-section {
     margin-top: 45px;
 }
@@ -712,5 +721,115 @@ h3 {
         flex-direction: column;
         justify-content: center;
         padding: 20px 0;
+    }
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    :root,
+    body {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-soft: #ffffff;
+        --text: #111111;
+        --muted: #444444;
+        --line: #cccccc;
+        --primary: #333333;
+        --shadow: none;
+    }
+
+    body {
+        background: #ffffff;
+        font-size: 10pt;
+        line-height: 1.42;
+    }
+
+    .site-header,
+    .footer,
+    .resume-actions,
+    .theme-toggle,
+    .menu-toggle {
+        display: none !important;
+    }
+
+    .wrap,
+    .page {
+        width: 100%;
+        max-width: none;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+    }
+
+    .page-title {
+        max-width: none;
+        margin-bottom: 18px;
+    }
+
+    .page-title h1 {
+        margin: 4px 0 8px;
+        font-size: 28pt;
+    }
+
+    .lead {
+        font-size: 10pt;
+    }
+
+    .resume-section {
+        margin-top: 18px;
+    }
+
+    .resume-section > h2 {
+        margin-bottom: 8px;
+        font-size: 16pt;
+    }
+
+    .timeline,
+    .project-list {
+        gap: 7px;
+    }
+
+    .timeline-item,
+    .project,
+    .skill,
+    .clean-list {
+        break-inside: avoid;
+        border: 1px solid #cccccc;
+        border-left-width: 2px;
+        border-radius: 4px;
+        background: #ffffff;
+        box-shadow: none;
+    }
+
+    .timeline-item,
+    .project {
+        padding: 9px 12px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 7px;
+    }
+
+    .skill {
+        padding: 9px 12px;
+    }
+
+    .project-symbol {
+        color: #777777;
+        font-size: 18pt;
+    }
+
+    .clean-list {
+        padding: 8px 12px 8px 32px;
+    }
+
+    a {
+        color: #111111;
+        text-decoration: none;
     }
 }
